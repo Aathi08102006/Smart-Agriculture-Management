@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AgriSmart — Smart Agriculture Management System
 
 A redesigned account-free, local Streamlit application for managing crops, irrigation, fertilizer, harvest sales and farm expenses. It uses Python and SQLite, with Docker Compose and three-member GitHub collaboration.
@@ -94,3 +95,6 @@ Streamlit frontend → Python farm_service → SQLite repository → database.
 The frontend does not execute SQL; backend validates fields and performs calculations; database uses parameterized queries and foreign keys.
 The crop table has one-to-many relationships with activities and harvests; expenses are separate farm-level records.
 Backend functions: add_crop, edit_crop, crops, add_activity, activities, set_activity_status, add_harvest, harvests, add_expense, expenses, delete_record, dashboard, load_sample, clear_sample, is_sample, sample_available. See function signatures in backend/farm_service.py.
+=======
+# Smart-Agriculture-Management
+>>>>>>> 340040b4b06a5c5e08a298ce4476000991a40c89

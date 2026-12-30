@@ -1,0 +1,12 @@
+[theme]
+base = "light"
+primaryColor = "#236a47"
+backgroundColor = "#f3f5ef"
+secondaryBackgroundColor = "#e8efe6"
+textColor = "#1c3327"
+font = "sans serif"
+
+[server]
+address = "127.0.0.1"
+runOnSave = true
+fileWatcherType = "poll"
