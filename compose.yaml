@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    image: agrismart:local
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8501}:8501"
+    volumes:
+      - .:/app:ro
+      - farm-data:/farm-data
+    command: ["streamlit","run","app.py","--server.address=0.0.0.0","--server.port=8501","--server.runOnSave=true","--server.fileWatcherType=poll"]
+volumes:
+  farm-data:

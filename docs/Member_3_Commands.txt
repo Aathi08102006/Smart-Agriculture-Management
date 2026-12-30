@@ -1,0 +1,80 @@
+AGRISMART V3 — MEMBER 3: DEVOPS AND TESTING
+==========================================
+Assigned ZIP: AgriSmart_3M_03_DevOps.zip
+Work on integration, tests, Docker and README. Review and improve setup or test coverage. Coordinate the merge if you are the lead.
+
+BEFORE YOU START
+Install Git and Docker Desktop on Windows. Sign into your own GitHub account and accept the team lead's collaborator invitation. Ask the lead for the HTTPS clone URL. Save your assigned ZIP to Downloads without renaming it. Open a fresh empty parent folder in VS Code, then open a PowerShell terminal. Run commands one at a time. If any command returns an error, stop and fix it before continuing.
+
+PART A — CLONE THE COMMON REPOSITORY
+Copy and run these commands:
+--------------------------------------------------
+$repo = Read-Host "Paste the shared GitHub HTTPS clone URL"
+git clone $repo agrismart
+cd agrismart
+git switch -c feature/devops
+--------------------------------------------------
+If agrismart already exists in your current folder, use a fresh parent folder rather than overwriting it.
+
+PART B — SET YOUR OWN GIT COMMIT IDENTITY
+--------------------------------------------------
+git config user.name (Read-Host "Enter your name")
+git config user.email (Read-Host "Enter your GitHub commit email")
+git config user.name
+git config user.email
+--------------------------------------------------
+Use your own associated email or GitHub-provided noreply commit email. The actual push may open Git Credential Manager; sign in as yourself.
+
+PART C — EXTRACT ONLY YOUR ASSIGNED ZIP
+From inside the cloned agrismart folder:
+--------------------------------------------------
+$zip = "$HOME\Downloads\AgriSmart_3M_03_DevOps.zip"
+Expand-Archive -LiteralPath $zip -DestinationPath . -Force
+git status
+--------------------------------------------------
+If downloaded elsewhere, replace $zip with the actual file path first. Do not extract an extra parent folder. Open the assigned files in VS Code, understand the code, and make a real contribution to your module. Do not add another member's package or personal databases.
+
+PART D — STAGE, COMMIT AND PUSH
+--------------------------------------------------
+git add app.py tests Dockerfile compose.yaml requirements.txt README.md TEAM_COMMANDS.md .gitignore .dockerignore docs/Member_3_Commands.txt
+git status
+git diff --cached --stat
+git commit -m "Implement devops and testing module"
+git push -u origin feature/devops
+--------------------------------------------------
+On GitHub, open the common repository -> Pull requests -> New pull request.
+Base: main. Compare: feature/devops. Add a short description of your work and create the PR. Ask the lead to review it. Do NOT run the complete app until all three modules are merged.
+
+PART E — RUN THE MERGED APP (ALL THREE MEMBERS)
+After the lead confirms all three PRs have been merged, launch Docker Desktop and wait for the engine to start. In the same cloned repository:
+--------------------------------------------------
+git switch main
+git pull --ff-only origin main
+docker compose up -d --build
+docker compose ps
+docker compose logs app
+--------------------------------------------------
+Open http://localhost:8501 in Chrome. The first page is empty; click Load sample farm to explore fictional example records. To stop the container without losing data:
+--------------------------------------------------
+docker compose down
+--------------------------------------------------
+To run again: docker compose up -d
+To inspect logs: docker compose logs app
+Do not use docker compose down -v unless you intend to erase your local farm database.
+
+PART F — DEMONSTRATE TEAM COLLABORATION
+Show your own commit and PR:
+--------------------------------------------------
+git log --oneline -5
+git branch -a
+docker ps
+docker images
+--------------------------------------------------
+Test your module in the fully integrated app. Change an appropriate Python source file in VS Code, save and check localhost updates. For later changes, start from latest main, make a new feature branch, edit your assigned module, stage and commit only your changed files, push and open a PR.
+
+If a port is already in use:
+--------------------------------------------------
+$env:HOST_PORT = "8080"
+docker compose up -d
+--------------------------------------------------
+Open http://localhost:8080. Each laptop uses its own local SQLite data. No login, password, or cloud service is required.
