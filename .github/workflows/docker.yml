@@ -16,7 +16,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Build Docker image
         run: docker build -t agrismart:local .
@@ -24,7 +24,23 @@ jobs:
       - name: Test application
         run: |
           docker run -d --name agrismart-test -p 8501:8501 agrismart:local
-          curl --retry 15 --retry-delay 3 --retry-connrefused --fail http://localhost:8501/_stcore/health
+
+          sleep 10
+
+          curl --fail --show-error --silent \
+            --retry 15 \
+            --retry-all-errors \
+            --retry-delay 3 \
+            --max-time 10 \
+            http://127.0.0.1:8501/_stcore/health
+
+      - name: Show container logs
+        if: always()
+        run: docker logs agrismart-test || true
+
+      - name: Remove test container
+        if: always()
+        run: docker rm -f agrismart-test || true
 
       - name: Login to Docker Hub
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
