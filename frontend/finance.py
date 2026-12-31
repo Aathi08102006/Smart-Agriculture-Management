@@ -8,7 +8,7 @@ def harvest_page():
     heading("Harvest & sales","Record harvested quantities and selling prices to calculate revenue.")
     rows=service.harvests()
     kpi_grid([("Harvest quantity",f'{sum(r["quantity"] for r in rows):,.2f} kg',"Total recorded sold quantity","✳","",False),
-              ("Recorded revenue",money(sum(r["revenue_paise"] for r in rows)),"Total harvest sales","↗","blue",False)])
+              ("Recorded revenue",money(sum(r["revenue_paise"] for r in rows)),"Total harvest sales","↗","red",False)])
     records,add=st.tabs(["Harvest records","Record harvest"])
     with records:
         records_table(rows,{"id":"ID","crop_name":"Crop","plot":"Field","harvest_date":"Date","quantity":"Quantity (kg)","price_paise":"Price (₹/kg)","revenue_paise":"Revenue (₹)","notes":"Notes"},"harvests.csv")

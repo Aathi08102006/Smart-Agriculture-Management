@@ -5,7 +5,7 @@ from frontend.styles import apply_styles,brand
 from frontend.common import notice,complete
 from frontend import overview,crops,activities,finance
 
-st.set_page_config(page_title="AgriSmart | Farm management",page_icon="🌱",layout="wide",initial_sidebar_state="expanded")
+st.set_page_config(page_title="AgriSmart | Farm management",page_icon="🌹",layout="wide",initial_sidebar_state="expanded")
 initialize_database()
 apply_styles()
 pages=("Overview","Crop management","Irrigation","Fertilizer","Harvest & sales","Expenses")

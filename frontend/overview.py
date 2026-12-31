@@ -40,12 +40,12 @@ def show():
                 df["Expenses"]=df["cost_paise"]/100
                 chart=df.melt(id_vars=["month"],value_vars=["Revenue","Expenses"],var_name="Type",value_name="Amount")
                 viz=alt.Chart(chart).mark_bar(cornerRadiusTopLeft=5,cornerRadiusTopRight=5).encode(
-                    x=alt.X("month:N",title=None,axis=alt.Axis(labelAngle=0,labelColor="#52665a",labelPadding=10)),
+                    x=alt.X("month:N",title=None,axis=alt.Axis(labelAngle=0,labelColor="#961e1e",labelPadding=10)),
                     xOffset="Type:N",
-                    y=alt.Y("Amount:Q",title=None,axis=alt.Axis(format="~s",labelColor="#52665a")),
-                    color=alt.Color("Type:N",scale=alt.Scale(domain=["Revenue","Expenses"],range=["#34764f","#dba84a"]),legend=alt.Legend(orient="top",title=None)),
+                    y=alt.Y("Amount:Q",title=None,axis=alt.Axis(format="~s",labelColor="#a52424")),
+                    color=alt.Color("Type:N",scale=alt.Scale(domain=["Revenue","Expenses"],range=["#9b2020","#5f300e"]),legend=alt.Legend(orient="top",title=None)),
                     tooltip=[alt.Tooltip("month:N",title="Month"),"Type:N",alt.Tooltip("Amount:Q",format=",.2f",title="INR")]
-                ).properties(height=290).configure_view(stroke=None).configure_axis(gridColor="#e6ebe3",domain=False,tickSize=0)
+                ).properties(height=290).configure_view(stroke=None).configure_axis(gridColor="#eadfdf",domain=False,tickSize=0)
                 st.altair_chart(viz,use_container_width=True)
             else:
                 st.info("Record harvest sales or expenses to see performance over time.")
