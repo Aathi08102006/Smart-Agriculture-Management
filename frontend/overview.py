@@ -32,7 +32,7 @@ def show():
     left,right=st.columns([1.65,1],gap="large")
     with left:
         with st.container(border=True):
-            st.subheader("Financial performance - V2")
+            st.subheader("Financial performance - V3")
             st.caption("Monthly recorded revenue and expenses · INR")
             if stats["monthly"]:
                 df=pd.DataFrame(stats["monthly"])
